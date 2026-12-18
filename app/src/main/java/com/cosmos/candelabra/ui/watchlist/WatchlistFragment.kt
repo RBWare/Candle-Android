@@ -9,6 +9,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.cosmos.candelabra.R
 import com.cosmos.candelabra.data.model.ChartWithQuote
@@ -16,6 +17,7 @@ import com.cosmos.candelabra.data.model.Resource
 import com.cosmos.candelabra.data.model.db.Quote
 import com.cosmos.candelabra.databinding.FragmentWatchlistBinding
 import com.cosmos.candelabra.ui.base.BaseFragment
+import com.cosmos.candelabra.ui.common.ReorderCallback
 import com.cosmos.candelabra.ui.quotedetails.QuoteDetailsFragmentDirections
 import com.cosmos.candelabra.util.extension.latest
 import com.cosmos.candelabra.util.extension.launchRepeat
@@ -76,10 +78,19 @@ class WatchlistFragment : BaseFragment() {
             layoutManager = LinearLayoutManager(context)
             adapter = watchlistAdapter
         }
+
+        val reorderCallback = ReorderCallback(binding.listQuotes, watchlistAdapter) { symbols ->
+            viewModel.reorderQuotes(symbols)
+        }
+        ItemTouchHelper(reorderCallback).attachToRecyclerView(binding.listQuotes)
     }
 
     private fun bindViewModel() {
         launchRepeat(Lifecycle.State.STARTED) {
+            launch {
+                viewModel.quotesOrder.collect { watchlistAdapter.submitOrder(it) }
+            }
+
             launch {
                 viewModel.userCharts.collect()
             }

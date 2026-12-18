@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import coil.size.Scale
@@ -14,6 +13,7 @@ import com.cosmos.candelabra.R
 import com.cosmos.candelabra.data.model.ChartWithQuote
 import com.cosmos.candelabra.data.model.db.Quote
 import com.cosmos.candelabra.databinding.ItemQuoteWatchlistBinding
+import com.cosmos.candelabra.ui.common.ReorderableAdapter
 import com.cosmos.candelabra.util.BlurTransformation
 import com.cosmos.candelabra.util.CurrencyUtil
 import com.cosmos.candelabra.util.extension.formatChangePercent
@@ -24,7 +24,9 @@ import com.robinhood.ticker.TickerUtils
 
 class WatchlistAdapter(
     private val onClick: (View, Quote) -> Unit
-) : ListAdapter<ChartWithQuote, WatchlistAdapter.ViewHolder>(CHART_COMPARATOR) {
+) : ReorderableAdapter<ChartWithQuote, WatchlistAdapter.ViewHolder>(CHART_COMPARATOR) {
+
+    override fun getSymbol(item: ChartWithQuote): String = item.quote.symbol
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val inflater = LayoutInflater.from(parent.context)

@@ -12,6 +12,7 @@ import com.cosmos.candelabra.util.extension.getValue
 import com.cosmos.candelabra.util.extension.setValue
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import java.io.IOException
 import javax.inject.Inject
@@ -76,6 +77,19 @@ class PreferencesRepository @Inject constructor(
             DataPreferences.PreferenceKeys.CHARTS_LAST_REFRESH,
             defaultValue
         )
+    }
+
+    suspend fun setQuotesOrder(symbols: List<String>) {
+        preferencesDatastore.setValue(
+            DataPreferences.PreferenceKeys.QUOTES_ORDER,
+            symbols.joinToString(",")
+        )
+    }
+
+    fun getQuotesOrder(): Flow<List<String>> {
+        return preferencesDatastore.getValue(DataPreferences.PreferenceKeys.QUOTES_ORDER, "")
+            .distinctUntilChanged()
+            .map { order -> order.split(",").filter { it.isNotEmpty() } }
     }
 
     //endregion

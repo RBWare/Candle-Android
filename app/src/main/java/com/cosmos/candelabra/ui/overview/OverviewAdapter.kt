@@ -4,13 +4,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import coil.size.Scale
 import com.cosmos.candelabra.R
 import com.cosmos.candelabra.data.model.db.Quote
 import com.cosmos.candelabra.databinding.ItemQuoteOverviewBinding
+import com.cosmos.candelabra.ui.common.ReorderableAdapter
 import com.cosmos.candelabra.util.BlurTransformation
 import com.cosmos.candelabra.util.CurrencyUtil
 import com.cosmos.candelabra.util.extension.formatChange
@@ -19,7 +19,9 @@ import com.robinhood.ticker.TickerUtils
 
 class OverviewAdapter(
     private val onClick: (View, Quote) -> Unit
-) : ListAdapter<Quote, OverviewAdapter.ViewHolder>(QUOTE_COMPARATOR) {
+) : ReorderableAdapter<Quote, OverviewAdapter.ViewHolder>(QUOTE_COMPARATOR) {
+
+    override fun getSymbol(item: Quote): String = item.symbol
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val inflater = LayoutInflater.from(parent.context)

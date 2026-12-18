@@ -11,6 +11,7 @@ import com.cosmos.candelabra.util.extension.latest
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -26,10 +27,12 @@ import javax.inject.Inject
 
 @HiltViewModel
 class OverviewViewModel @Inject constructor(
-    stockRepository: StockRepository,
+    private val stockRepository: StockRepository,
     private val yahooFinanceRepository: YahooFinanceRepository,
     @DefaultDispatcher private val defaultDispatcher: CoroutineDispatcher
 ) : ViewModel() {
+
+    val quotesOrder: Flow<List<String>> = stockRepository.getQuotesOrder()
 
     private var fetchJob: Job? = null
 
@@ -84,6 +87,10 @@ class OverviewViewModel @Inject constructor(
         } ?: run {
             _quotes.value = Resource.Error()
         }
+    }
+
+    fun reorderQuotes(symbols: List<String>) {
+        viewModelScope.launch { stockRepository.reorderQuotes(symbols) }
     }
 
     private fun stopFetching() {
