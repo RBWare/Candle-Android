@@ -25,6 +25,14 @@ class StockRepository @Inject constructor(
         stockDatabase.quoteDao().deleteQuoteFromSymbol(symbol)
     }
 
+    /**
+     * Replace all the quotes, and use the order of the list as the new order.
+     */
+    suspend fun replaceQuotes(quotes: List<Quote>) {
+        stockDatabase.quoteDao().replaceAll(quotes)
+        preferencesRepository.setQuotesOrder(quotes.map { it.symbol })
+    }
+
     fun getQuotesOrder(): Flow<List<String>> = preferencesRepository.getQuotesOrder()
 
     suspend fun reorderQuotes(symbols: List<String>) {

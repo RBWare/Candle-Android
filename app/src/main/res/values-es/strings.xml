@@ -69,4 +69,25 @@
 
     <string name="network_retry_message">Algo pasó mal</string>
     <string name="network_retry_action">Reintentar</string>
+
+    <string name="preferences_section_data">Datos</string>
+    <string name="preference_export">Exportar datos</string>
+    <string name="preference_export_summary">Guarda tu lista de seguimiento y el tema en un archivo</string>
+    <string name="preference_import">Importar datos</string>
+    <string name="preference_import_summary">Restaura tu lista de seguimiento y el tema desde un archivo</string>
+
+    <string name="export_success">Datos exportados</string>
+    <string name="export_error">No se pudieron exportar los datos</string>
+    <string name="import_success">Datos importados</string>
+    <string name="import_error">No se pudieron importar los datos</string>
+    <string name="import_error_file">Este archivo no es una copia de seguridad válida de Candle</string>
+    <string name="file_picker_error">No hay ninguna aplicación para seleccionar un archivo</string>
+
+    <string name="dialog_import_title">Importar datos</string>
+    <plurals name="dialog_import_message">
+        <item quantity="one">Tu lista actual será reemplazada por la cotización (%d) de esta copia de seguridad.</item>
+        <item quantity="many">Tu lista actual será reemplazada por las %d cotizaciones de esta copia de seguridad.</item>
+        <item quantity="other">Tu lista actual será reemplazada por las %d cotizaciones de esta copia de seguridad.</item>
+    </plurals>
+    <string name="dialog_import_confirm">Importar</string>
 </resources>

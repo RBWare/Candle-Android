@@ -75,4 +75,24 @@
     <string name="network_retry_action">Retry</string>
 
     <string name="contributor_sguinetti_description">Spanish translation</string>
+
+    <string name="preferences_section_data">Data</string>
+    <string name="preference_export">Export data</string>
+    <string name="preference_export_summary">Save your watchlist and theme to a file</string>
+    <string name="preference_import">Import data</string>
+    <string name="preference_import_summary">Restore your watchlist and theme from a file</string>
+
+    <string name="export_success">Data exported</string>
+    <string name="export_error">The data could not be exported</string>
+    <string name="import_success">Data imported</string>
+    <string name="import_error">The data could not be imported</string>
+    <string name="import_error_file">This file is not a valid Candle backup</string>
+    <string name="file_picker_error">No app available to select a file</string>
+
+    <string name="dialog_import_title">Import data</string>
+    <plurals name="dialog_import_message">
+        <item quantity="one">Your current watchlist will be replaced by the %d quote of this backup.</item>
+        <item quantity="other">Your current watchlist will be replaced by the %d quotes of this backup.</item>
+    </plurals>
+    <string name="dialog_import_confirm">Import</string>
 </resources>

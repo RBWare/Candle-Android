@@ -7,6 +7,9 @@
     <dimen name="fab_elevation">6dp</dimen>
     <dimen name="fab_margin">16dp</dimen>
 
+    <!-- Space taken by the bottom bar (56dp) and the part of the FAB that sticks out of it -->
+    <dimen name="bottom_bar_clearance">80dp</dimen>
+
     <dimen name="quote_overview_card_height">135dp</dimen>
     <dimen name="quote_overview_card_margin_horizontal">12dp</dimen>
     <dimen name="quote_overview_card_margin_vertical">8dp</dimen>

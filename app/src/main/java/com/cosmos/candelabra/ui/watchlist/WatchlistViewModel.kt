@@ -48,7 +48,8 @@ class WatchlistViewModel @Inject constructor(
         .onEach { quotes -> symbols = quotes.map { it.symbol } }
         .onEach { fetchChartsInRealTime(symbols) }
         .onCompletion { stopFetching() }
-        .distinctUntilChangedBy { it.size } // Send updates only when a quote is added or removed
+        // Send updates only when a quote is added or removed
+        .distinctUntilChangedBy { quotes -> quotes.map { it.symbol } }
         .flowOn(defaultDispatcher)
 
     private val _charts: MutableStateFlow<Resource<List<ChartWithQuote>>> =
